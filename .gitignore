@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# sqllite3 db files
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+
+# environment variables
+.env
+
+# log files
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# editor files
+.vscode/
+.idea/
