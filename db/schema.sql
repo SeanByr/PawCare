@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS users (
   user_role TEXT NOT NULL DEFAULT 'PET_OWNER' CHECK (user_role IN ('PET_OWNER', 'ADMIN')),
   failed_login_attempts INTEGER NOT NULL DEFAULT 0,
   locked_until TEXT,
-  created_at TEXT NOT NULL DEFAULT (datetime('not'))
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
 CREATE TABLE IF NOT EXISTS vets (
@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS vets (
 
 CREATE TABLE IF NOT EXISTS appointments (
   appointment_id INTEGER PRIMARY KEY,
-  user_id INTEGER NOT NULL REFERENCES users(users_id) ON DELETE CASCADE,
+  user_id INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
   vet_id INTEGER NOT NULL REFERENCES vets(vet_id),
   user_pet_name TEXT NOT NULL,
   user_pet_species TEXT NOT NULL,
@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS appointments (
 CREATE TABLE IF NOT EXISTS reviews (
   review_id INTEGER PRIMARY KEY,
   user_id INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
-  review_rating INTEGER NOT NULL CEHCK (review_rating BETWEEN 1 and 5),
+  review_rating INTEGER NOT NULL CHECK (review_rating BETWEEN 1 and 5),
   review_comment TEXT NOT NULL,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );

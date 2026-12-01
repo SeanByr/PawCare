@@ -17,5 +17,5 @@ END;
 CREATE TRIGGER IF NOT EXISTS logs_no_delete
 BEFORE DELETE ON security_logs
 BEGIN
-  SELECT RAISE (ABORT, 'security_logs is only to append')
+  SELECT RAISE(ABORT, 'security_logs is only to append');
 END;

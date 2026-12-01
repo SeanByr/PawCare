@@ -16,6 +16,10 @@ app.get("/", (req, res) => {
   res.render("home", { title: "PawCare" });
 });
 
+// temp testing of the logging
+const { logEvent } = require("./services/logger");
+logEvent({ type: "APP_START", result: "great success" });
+
 app.listen(PORT, () => {
   console.log("PawCare running on port ${PORT}");
 });
