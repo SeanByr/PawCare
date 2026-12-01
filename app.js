@@ -1,6 +1,11 @@
 require("dotenv").config();
 const express = require("express");
 const path = require("path");
+const {
+  sessionMiddleware,
+  secuirtyHeaders,
+  errorHandler,
+} = require("./middleware/security");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -8,13 +13,24 @@ const PORT = process.env.PORT || 3000;
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
-app.use(express.static(path.join(__dirname, "public")));
-app.use(express.urlencoded({ extended: false }));
-app.use(express.json());
+// middleware
+app.use(secuirtyHeaders); // headers on every response
+app.use(express.static(path.join(__dirname, "public"))); //serves the js and css from public/
+app.use(express.urlencoded({ extended: false })); // forms HTML data to req.body
+app.use(express.json()); // forms JSON requests bodies to req.body
+app.use(sessionMiddleware());
+
+app.use((req, res, next) => {
+  res.locals.user = req.session.user | null;
+  next();
+});
 
 app.get("/", (req, res) => {
   res.render("home", { title: "PawCare" });
 });
+
+// errorHandler comes after the routes so to catch all their erros.
+app.use(errorHandler);
 
 // temp testing of the logging
 const { logEvent } = require("./services/logger");
