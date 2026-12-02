@@ -1,0 +1,25 @@
+<nav class="nav">
+  <a href="/" class="nav-brand">PawCare</a>
+
+  <div class="nav-links">
+    <a href="/reviews">Reviews</a>
+    <a href="/vets">Find a vet</a>
+
+    <% if (user) { %>
+      <a href="/appointments">My appointments</a>
+      <a href="/appointments/book">Book</a>
+      <a href="/profile">Profile</a>
+
+      <% if (user.user_role === 'ADMIN') { %>
+        <a href="/admin">Admin</a>
+      <% } %>
+
+      <form action="/logout" method="POST" class="nav-logout">
+        <button type="submit">Logout</button>
+      </form>
+    <% } else { %>
+      <a href="/login">Login</a>
+      <a href="/register">Register</a>
+    <% } %>
+  </div>
+</nav>
