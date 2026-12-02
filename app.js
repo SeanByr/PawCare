@@ -6,6 +6,7 @@ const {
   securityHeaders,
   errorHandler,
 } = require("./middleware/security");
+const authRoutes = require("./routes/auth");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -28,6 +29,9 @@ app.use((req, res, next) => {
 app.get("/", (req, res) => {
   res.render("home", { title: "PawCare" });
 });
+
+//routes for login, registration and logout
+app.use(authRoutes);
 
 // errorHandler comes after the routes so to catch all their erros.
 app.use(errorHandler);

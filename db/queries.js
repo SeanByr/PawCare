@@ -75,6 +75,11 @@ function getUserProfile(userId) {
 }
 function updateUserProfile(userId, name, email) {}
 
+// vet queries
+function searchVets(term) {
+  return [];
+}
+
 module.exports = {
   getAllVets,
   getAllReviews,
