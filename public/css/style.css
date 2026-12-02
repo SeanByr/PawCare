@@ -103,3 +103,27 @@ button.primary {
   border-radius: 4px;
   max-width: 420px;
 }
+
+/* review page listings */
+.reviews {
+  margin-top: 2rem;
+}
+
+.review {
+  background: #fff;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.stars {
+  color: #ba7517;
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.review-meta {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0;
+}

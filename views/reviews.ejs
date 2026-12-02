@@ -1,0 +1,58 @@
+<%- include('partials/header', { title: 'Reviews' }) %>
+
+<h1>Reviews</h1>
+
+<% if (error) { %>
+  <p class="error"><%= error %></p>
+<% } %>
+
+<% if (user && user.user_role === 'PET_OWNER') { %>
+  <form action="/reviews" method="POST" class="card">
+    <label>
+      Rating
+      <select name="rating" required>
+        <option value="">Choose...</option>
+        <option value="5">5 - Excellent</option>
+        <option value="4">4 - Good</option>
+        <option value="3">3 - Okay</option>
+        <option value="2">2 - Poor</option>
+        <option value="1">1 - Bad</option>
+      </select>
+    </label>
+
+    <label>
+      Comment
+      <textarea name="comment" rows="4" maxlength="500" required></textarea>
+    </label>
+
+    <button type="submit" class="primary">Post review</button>
+  </form>
+<% } else if (!user) { %>
+  <p><a href="/login">Log in</a> to leave a review.</p>
+<% } %>
+
+<section class="reviews">
+  <% if (reviews.length === 0) { %>
+    <p>No reviews yet.</p>
+  <% } %>
+
+  <% reviews.forEach(review => { %>
+    <article class="review">
+      <p class="stars"><%= '★'.repeat(review.review_rating) %><%= '☆'.repeat(5 - review.review_rating) %></p>
+
+      <p><%= review.review_comment %></p>
+
+      <p class="review-meta">
+        <%= review.user_name %> &middot; <%= review.created_at %>
+      </p>
+
+      <% if (user && user.user_role === 'ADMIN') { %>
+        <form action="/admin/reviews/<%= review.review_id %>/delete" method="POST">
+          <button type="submit">Delete</button>
+        </form>
+      <% } %>
+    </article>
+  <% }) %>
+</section>
+
+<%- include('partials/footer') %>
