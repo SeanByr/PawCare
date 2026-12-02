@@ -1,0 +1,17 @@
+<%- include('../partials/header', { title: 'Admin' }) %>
+
+<h1>Admin dashboard</h1>
+
+<div class="stat-row">
+  <div class="card stat"><p class="stat-value"><%= pendingCount %></p><p>Pending appointments</p></div>
+  <div class="card stat"><p class="stat-value"><%= appointmentCount %></p><p>Total appointments</p></div>
+  <div class="card stat"><p class="stat-value"><%= reviewCount %></p><p>Reviews</p></div>
+</div>
+
+<ul>
+  <li><a href="/admin/appointments">Manage appointments</a></li>
+  <li><a href="/admin/reviews">Manage reviews</a></li>
+  <li><a href="/admin/logs">View security logs</a></li>
+</ul>
+
+<%- include('../partials/footer') %>
