@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS users (
 CREATE TABLE IF NOT EXISTS vets (
   vet_id INTEGER PRIMARY KEY,
   vet_name TEXT NOT NULL,
-  vet_spcialilty TEXT NOT NULL
+  vet_specialty TEXT NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS appointments (

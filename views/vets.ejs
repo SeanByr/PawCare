@@ -1,0 +1,32 @@
+<%- include('partials/header', { title: 'Find a vet' }) %>
+
+<h1>Find a vet</h1>
+
+<form action="/vets" method="GET" class="search-form">
+  <input type="text" name="search" placeholder="Search by name" value="<%= search %>">
+  <button type="submit" class="primary">Search</button>
+</form>
+
+<% if (search) { %>
+  <p>Results for: <strong><%= search %></strong></p>
+<% } %>
+
+<% if (vets.length === 0) { %>
+  <p>No vets found.</p>
+<% } else { %>
+  <table class="vet-table">
+    <thead>
+      <tr><th>Name</th><th>Specialty</th></tr>
+    </thead>
+    <tbody>
+      <% vets.forEach(vet => { %>
+        <tr>
+          <td><%= vet.vet_name %></td>
+          <td><%= vet.vet_specialty %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include('partials/footer') %>

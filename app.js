@@ -8,6 +8,7 @@ const {
 } = require("./middleware/security");
 const authRoutes = require("./routes/auth");
 const reviewRoutes = require("./routes/reviews");
+const vetRoutes = require("./routes/vets");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -36,6 +37,9 @@ app.use(authRoutes);
 
 // routing for 'PET_OWNER' reviews
 app.use(reviewRoutes);
+
+// routing for the vet search page.
+app.use(vetRoutes);
 
 // errorHandler comes after the routes so to catch all their erros.
 app.use(errorHandler);

@@ -4,9 +4,11 @@ const { appDB } = require("./connection");
 
 // query returns all the vets by their name
 function getAllVets() {
-  return appDB.prepare(
-    "SELECT vet_id, vet_name, vet_speciality FROM vets ORDER BY vet_name",
-  );
+  return appDB
+    .prepare(
+      "SELECT vet_id, vet_name, vet_specialty FROM vets ORDER BY vet_name",
+    )
+    .all();
 }
 
 function getAllReviews() {
