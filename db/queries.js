@@ -63,13 +63,17 @@ function getAppointmentById(appointmentId, userId) {
 function createAppointment(userId, vetId, petName, petSpecies, time) {
   return null;
 }
-function updateAppointmentStatus(appointmentId, status) {} // admin: ACCEPTED or DECLINED
+function updateAppointmentStatus(appointmentId, status) {
+  return false;
+}
 
 // review queries
 function createReview(userId, rating, comment) {
   return null;
 }
-function deleteReview(reviewId) {}
+function deleteReview(reviewId) {
+  return false;
+}
 
 // user profile queries
 function getUserProfile(userId) {
