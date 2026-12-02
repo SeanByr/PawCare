@@ -1,0 +1,17 @@
+<%- include('partials/header', { title: 'Appointment' }) %>
+
+<h1>Appointment #<%= appointment.appointment_id %></h1>
+
+<div class="card">
+  <p><strong>Pet:</strong> <%= appointment.user_pet_name %> (<%= appointment.user_pet_species %>)</p>
+  <p><strong>Vet:</strong> <%= appointment.vet_name %></p>
+  <p><strong>Date and time:</strong> <%= appointment.appointment_time.replace('T', ' ') %></p>
+  <p><strong>Status:</strong>
+    <span class="status status-<%= appointment.appointment_status.toLowerCase() %>"><%= appointment.appointment_status %></span>
+  </p>
+  <p><strong>Booked by:</strong> <%= appointment.user_name %></p>
+</div>
+
+<p><a href="/appointments">Back to my appointments</a></p>
+
+<%- include('partials/footer') %>

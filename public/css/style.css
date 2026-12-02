@@ -127,3 +127,30 @@ button.primary {
   font-size: 0.9rem;
   margin: 0;
 }
+
+/* booking appointmetn cards */
+div.card {
+  background: #fff;
+  padding: 1.25rem 1.5rem;
+  border-radius: 8px;
+  max-width: 500px;
+}
+
+/* booking statuses */
+.status {
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+.status-pending {
+  background: #faeeda;
+  color: #854f0b;
+}
+.status-accepted {
+  background: #eaf3de;
+  color: #3b6d11;
+}
+.status-declined {
+  background: #fcebeb;
+  color: #a32d2d;
+}

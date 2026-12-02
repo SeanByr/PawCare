@@ -1,0 +1,28 @@
+<%- include('partials/header', { title: 'My appointments' }) %>
+
+<h1>My appointments</h1>
+
+<p><a href="/appointments/book">Book a new appointment</a></p>
+
+<% if (appointments.length === 0) { %>
+  <p>You have no appointments yet.</p>
+<% } else { %>
+  <table class="vet-table">
+    <thead>
+      <tr><th>Pet</th><th>Vet</th><th>Date and time</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% appointments.forEach(a => { %>
+        <tr>
+          <td><%= a.user_pet_name %> (<%= a.user_pet_species %>)</td>
+          <td><%= a.vet_name %></td>
+          <td><%= a.appointment_time.replace('T', ' ') %></td>
+          <td><span class="status status-<%= a.appointment_status.toLowerCase() %>"><%= a.appointment_status %></span></td>
+          <td><a href="/appointments/<%= a.appointment_id %>">View</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include('partials/footer') %>

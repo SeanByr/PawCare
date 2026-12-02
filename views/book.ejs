@@ -1,0 +1,43 @@
+<%- include('partials/header', { title: 'Book an appointment' }) %>
+
+<h1>Book an appointment</h1>
+
+<% if (error) { %>
+  <p class="error"><%= error %></p>
+<% } %>
+
+<form action="/appointments/book" method="POST" class="card">
+  <label>
+    Pet name
+    <input type="text" name="petName" maxlength="50" required>
+  </label>
+
+  <label>
+    Type of pet
+    <select name="petSpecies" required>
+      <option value="">Choose...</option>
+      <% species.forEach(s => { %>
+        <option value="<%= s %>"><%= s %></option>
+      <% }) %>
+    </select>
+  </label>
+
+  <label>
+    Vet
+    <select name="vetId" required>
+      <option value="">Choose...</option>
+      <% vets.forEach(v => { %>
+        <option value="<%= v.vet_id %>"><%= v.vet_name %> (<%= v.vet_specialty %>)</option>
+      <% }) %>
+    </select>
+  </label>
+
+  <label>
+    Date and time
+    <input type="datetime-local" name="appointmentTime" required>
+  </label>
+
+  <button type="submit" class="primary">Book</button>
+</form>
+
+<%- include('partials/footer') %>
