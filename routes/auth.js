@@ -96,3 +96,17 @@ router.post("/login", (req, res) => {
   });
   res.redirect("/");
 });
+
+// logout routing
+// destroy the users session
+router.post("/logout", (req, res) => {
+  const userId = req.session.user ? req.session.user.user_id : null;
+
+  // destroy the session on the server, so the old cookie stops working
+  req.session.destroy(() => {
+    logEvent({ type: "LOGOUT", userId, ip: req.ip, outcome: "success" });
+    res.redirect("/");
+  });
+});
+
+module.exports = router;
