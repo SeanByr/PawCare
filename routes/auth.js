@@ -28,7 +28,7 @@ router.post("/register", (req, res) => {
     logEvent({
       type: "REGISTER",
       ip: req.ip,
-      outcome: "failure",
+      result: "failure",
       details: { email },
     });
     return res.render("register", {
@@ -42,8 +42,57 @@ router.post("/register", (req, res) => {
     type: "REGISTER",
     userId,
     ip: req.ip,
-    outcome: "success",
+    result: "success",
     details: { email },
   });
   res.redirect("/login");
+});
+
+// login routing
+router.get("/login", (req, res) => {
+  res.render("login", { title: "Login", error: null });
+});
+
+router.post("/login", (req, res) => {
+  const { email, password } = req.body;
+  const user = queries.findUserByEmail(email);
+
+  // secure implementation will need to following: check user.locked_until here and refuse login while the account is locked
+
+  if (!user || !verifyPassword(password, user.user_password_hash)) {
+    if (user) queries.recordFailedLogin(user.user_id);
+
+    // insecure version: add the password to details here
+    logEvent({
+      type: "LOGIN",
+      userId: user ? user.user_id : null,
+      ip: req.ip,
+      result: "failure",
+      details: { email },
+    });
+
+    // same generic message whether the email or the password was wrong
+    // insecure version should have something like: "No account with that email"
+    return res.render("login", {
+      title: "Login",
+      error: "Invalid email or password.",
+    });
+  }
+
+  queries.resetFailedLogins(user.user_id);
+
+  req.session.user = {
+    user_id: user.user_id,
+    user_name: user.user_name,
+    user_role: user.user_role,
+  };
+
+  logEvent({
+    type: "LOGIN",
+    userId: user.user_id,
+    ip: req.ip,
+    result: "success",
+    details: { email },
+  });
+  res.redirect("/");
 });
