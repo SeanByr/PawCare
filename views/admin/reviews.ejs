@@ -1,0 +1,22 @@
+<%- include('../partials/header', { title: 'Manage reviews' }) %>
+
+<h1>Manage reviews</h1>
+
+<% if (reviews.length === 0) { %>
+  <p>No reviews yet.</p>
+<% } %>
+
+<% reviews.forEach(review => { %>
+  <article class="review">
+    <p class="stars"><%= '★'.repeat(review.review_rating) %><%= '☆'.repeat(5 - review.review_rating) %></p>
+    <p><%= review.review_comment %></p>
+    <p class="review-meta"><%= review.user_name %> &middot; <%= review.created_at %></p>
+    <form action="/admin/reviews/<%= review.review_id %>/delete" method="POST">
+      <button type="submit">Delete</button>
+    </form>
+  </article>
+<% }) %>
+
+<p><a href="/admin">Back to dashboard</a></p>
+
+<%- include('../partials/footer') %>

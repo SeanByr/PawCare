@@ -1,0 +1,36 @@
+<%- include('../partials/header', { title: 'Manage appointments' }) %>
+
+<h1>Manage appointments</h1>
+
+<% if (appointments.length === 0) { %>
+  <p>No appointments yet.</p>
+<% } else { %>
+  <table class="vet-table">
+    <thead>
+      <tr><th>Owner</th><th>Pet</th><th>Vet</th><th>Date and time</th><th>Status</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      <% appointments.forEach(a => { %>
+        <tr>
+          <td><%= a.user_name %></td>
+          <td><%= a.user_pet_name %> (<%= a.user_pet_species %>)</td>
+          <td><%= a.vet_name %></td>
+          <td><%= a.appointment_time.replace('T', ' ') %></td>
+          <td><span class="status status-<%= a.appointment_status.toLowerCase() %>"><%= a.appointment_status %></span></td>
+          <td>
+            <% if (a.appointment_status === 'PENDING') { %>
+              <form action="/admin/appointments/<%= a.appointment_id %>/status" method="POST" class="inline-form">
+                <button type="submit" name="status" value="ACCEPTED">Accept</button>
+                <button type="submit" name="status" value="DECLINED">Decline</button>
+              </form>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<p><a href="/admin">Back to dashboard</a></p>
+
+<%- include('../partials/footer') %>

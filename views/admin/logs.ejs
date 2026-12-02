@@ -1,0 +1,30 @@
+<%- include('../partials/header', { title: 'Security logs' }) %>
+
+<h1>Security logs</h1>
+<p class="review-meta">Current Logs</p>
+
+<% if (logs.length === 0) { %>
+  <p>No log entries yet.</p>
+<% } else { %>
+  <table class="vet-table log-table">
+    <thead>
+      <tr><th>Time</th><th>Event</th><th>User</th><th>IP</th><th>Result</th><th>Details</th></tr>
+    </thead>
+    <tbody>
+      <% logs.forEach(log => { %>
+        <tr>
+          <td><%= log.timestamp %></td>
+          <td><%= log.event_type %></td>
+          <td><%= log.user_id ?? '' %></td>
+          <td><%= log.ip_address ?? '' %></td>
+          <td><%= log.result %></td>
+          <td><code><%= log.details ?? '' %></code></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<p><a href="/admin">Back to dashboard</a></p>
+
+<%- include('../partials/footer') %>
