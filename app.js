@@ -10,6 +10,7 @@ const authRoutes = require("./routes/auth");
 const reviewRoutes = require("./routes/reviews");
 const vetRoutes = require("./routes/vets");
 const appointmentRoutes = require("./routes/appointments");
+const profileRoutes = require("./routes/profile");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -44,6 +45,9 @@ app.use(vetRoutes);
 
 // routing for appointments
 app.use(appointmentRoutes);
+
+// routing and profile api endpoint
+app.use(profileRoutes);
 
 // errorHandler comes after the routes so to catch all their erros.
 app.use(errorHandler);

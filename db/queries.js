@@ -75,7 +75,9 @@ function deleteReview(reviewId) {}
 function getUserProfile(userId) {
   return null;
 }
-function updateUserProfile(userId, name, email) {}
+function updateUserProfile(userId, name, email) {
+  return false;
+}
 
 // vet queries
 function searchVets(term) {

@@ -1,0 +1,32 @@
+<%- include('partials/header', { title: 'Profile' }) %>
+
+<h1>Your profile</h1>
+
+<% if (error) { %>
+  <p class="error"><%= error %></p>
+<% } %>
+<% if (success) { %>
+  <p class="success"><%= success %></p>
+<% } %>
+
+<% if (!profile) { %>
+  <p>Profile could not be loaded.</p>
+<% } else { %>
+  <form action="/profile" method="POST" class="card">
+    <label>
+      Name
+      <input type="text" name="name" maxlength="50" value="<%= profile.user_name %>" required>
+    </label>
+
+    <label>
+      Email
+      <input type="email" name="email" value="<%= profile.user_email %>" required>
+    </label>
+
+    <p class="review-meta">Account type: <%= profile.user_role === 'ADMIN' ? 'Admin' : 'Pet owner' %></p>
+
+    <button type="submit" class="primary">Save changes</button>
+  </form>
+<% } %>
+
+<%- include('partials/footer') %>
