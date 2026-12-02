@@ -1,0 +1,30 @@
+<%- include('partials/header', { title: 'Register' }) %>
+
+<h1>Register</h1>
+
+<% if (error) { %>
+  <p class="error"><%= error %></p>
+<% } %>
+
+<form action="/register" method="POST" class="card">
+  <label>
+    Name
+    <input type="text" name="name" required>
+  </label>
+
+  <label>
+    Email
+    <input type="email" name="email" required>
+  </label>
+
+  <label>
+    Password
+    <input type="password" name="password" required minlength="8">
+  </label>
+
+  <button type="submit" class="primary">Create account</button>
+</form>
+
+<p>Already registered? <a href="/login">Login here</a>.</p>
+
+<%- include('partials/footer') %>
