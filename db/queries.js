@@ -93,17 +93,43 @@ function resetFailedLogins(userId) {
 
 // appointment queries
 function getAppointmentsForUser(userId) {
-  return [];
+  // use JOIN to combine the vets and appointments tables
+  return appDB
+    .prepare(
+      `SELECT a.*, v.vet_name FROM appointments a JOIN vets v ON a.vet_id = v.vet_id WHERE a.user_id = ? ORDER BY a.appointment_time`,
+    )
+    .all(userId);
 }
 function getAppointmentById(appointmentId, userId) {
-  return null;
+  // appointment is only return if it belongs to the user who created it in the first place,
+  // "not found" is returned otherwise
+  return appDB
+    .prepare(
+      `
+    SELECT a.*, v.vet_name, u.user_name FROM appointments a JOIN vets v 
+    ON a.vet_id = v.vet_id JOIN users u ON a.user_id = u.user_id 
+    WHERE a.appointment_id = ? AND a.user_id = ?`,
+    )
+    .get(appointmentId, userId);
 }
 
 function createAppointment(userId, vetId, petName, petSpecies, time) {
-  return null;
+  const result = appDB
+    .prepare(
+      `
+    INSERT INTO appointments (user_id, vet_id, user_pet_name, user_pet_species, appointment_time)
+    VALUES (?,?,?,?,?)`,
+    )
+    .run(userId, vetId, petName, petSpecies, time);
+  return result.lastInsertRowid;
 }
 function updateAppointmentStatus(appointmentId, status) {
-  return false;
+  const result = appDB
+    .prepare(
+      "UPDATE appointments SET appointment_status = ? WHERE appointment_id = ?",
+    )
+    .run(status, appointmentId);
+  return result.lastInsertRowid;
 }
 
 // review queries
@@ -124,7 +150,11 @@ function updateUserProfile(userId, name, email) {
 
 // vet queries
 function searchVets(term) {
-  return [];
+  return appDB
+    .prepare(
+      "SELECT vet_id, vet_name, vet_specialty FROM vets WHERE vet_name LIKE ? ORDER BY vet_name",
+    )
+    .all(`%${term}%`);
 }
 
 module.exports = {
