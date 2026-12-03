@@ -134,18 +134,42 @@ function updateAppointmentStatus(appointmentId, status) {
 
 // review queries
 function createReview(userId, rating, comment) {
-  return null;
+  const result = appDB
+    .prepare(
+      "INSERT INTO reviews (user_id, review_rating, review_comment) VALUES (?, ?, ?)",
+    )
+    .run(userId, rating, comment);
+  return result.lastInsertRowid;
 }
 function deleteReview(reviewId) {
-  return false;
+  const result = appDB
+    .prepare("DELETE FROM reviews WHERE review_id = ?")
+    .run(reviewId);
+  return result.changes > 0;
 }
 
 // user profile queries
 function getUserProfile(userId) {
-  return null;
+  // only the necessary fields are needed (no password field is returned)
+  return appDB
+    .prepare(
+      "SELECT user_id, user_name, user_email, user_role FROM users WHERE user_id = ?",
+    )
+    .get(userId);
 }
 function updateUserProfile(userId, name, email) {
-  return false;
+  try {
+    const result = appDB
+      .prepare(
+        "UPDATE users SET user_name = ?, user_email = ? WHERE user_id = ?",
+      )
+      .run(name, email, userId);
+    return result.changes > 0;
+  } catch (err) {
+    // Changing to an email another account already uses breaks the UNIQUE rule
+    if (err.code === "SQLITE_CONSTRAINT_UNIQUE") return false;
+    throw err;
+  }
 }
 
 // vet queries
