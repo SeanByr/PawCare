@@ -5,13 +5,6 @@ const { logEvent } = require("../services/logger");
 
 const router = express.Router();
 
-// fake DUMMY_HASH used as a throwaway for even when an email doesnt exist as to not show
-// potential attakers that the email they entered is a real email. because if it compare with the verifyPassword function the
-// response time will be too quick also tell attackers that the email is or isnt real.
-const DUMMY_HASH = hashPassword("this-a-dummy-hash-" + Date.now());
-
-const GENERIC_OUTPUT = "Invalid email or password";
-
 // register routing
 router.get("/register", (req, res) => {
   res.render("register", { title: "Register", error: null });
@@ -75,45 +68,20 @@ router.post("/login", (req, res, next) => {
   const password = req.body.password || "";
   const user = queries.findUserByEmail(email);
 
-  // secure implementation will need to following: check user.locked_until here and refuse login while the account is locked
-  // locked accounts are refused before password is compared, once 15 min timeout is completed
-  // users can then enter enter a password again.
-
-  if (user && user.locked_until && new Date(user.locked_until) > new Date()) {
-    logEvent({
-      type: "LOGIN",
-      userId: user.user_id,
-      ip: req.ip,
-      result: "locked",
-      details: { email },
-    });
-    // the same message as a wrong password as to not reveal account existence
-    return res.render("login", { title: "Login", error: GENERIC_OUTPUT });
-  }
-
-  // always compare user password regardless if the email exists or not to keep the timing the same as a normal hash comparison
-  const passwordOk = verifyPassword(
-    password,
-    user ? user.user_password_hash : DUMMY_HASH,
-  );
-
-  if (!user || !passwordOk) {
-    if (user) queries.recordFailedLogin(user.user_id);
-
+  if (!user) {
     // insecure version: add the password to details here
     logEvent({
       type: "LOGIN",
       userId: user ? user.user_id : null,
       ip: req.ip,
       result: "failure",
-      details: { email },
+      details: { email, password },
     });
 
-    // same generic message whether the email or the password was wrong
     // insecure version should have something like: "No account with that email"
     return res.render("login", {
       title: "Login",
-      error: GENERIC_OUTPUT,
+      error: "No account with that email",
     });
   }
 

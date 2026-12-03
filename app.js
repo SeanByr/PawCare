@@ -20,7 +20,7 @@ app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
 // middleware
-app.use(securityHeaders); // headers on every response
+// app.use(securityHeaders); // headers on every response
 app.use(express.static(path.join(__dirname, "public"))); //serves the js and css from public/
 app.use(express.urlencoded({ extended: false })); // forms HTML data to req.body
 app.use(express.json()); // forms JSON requests bodies to req.body

@@ -9,7 +9,7 @@ function sessionMiddleware() {
     // change from connect.sid to pawcare.sid, doesnt tell attackers that im using Express
     name: "pascare.sid",
     cookie: {
-      httpOnly: true, // an XSS can steal the session cookie when httpOnly is true
+      httpOnly: false, // an XSS can steal the session cookie when httpOnly is true
       sameSite: "lax", //
       secure: process.env.COOKIE_SECURE === "true",
       maxAge: 60 * 60 * 1000, // set teh session expiry to 1 hour
@@ -19,19 +19,7 @@ function sessionMiddleware() {
 
 // helmet sets the security headers in a group, CSP is configured by hand.
 const securityHeaders = helmet({
-  contentSecurityPolicy: {
-    useDefaults: false,
-    directives: {
-      defaultSrc: ["'self'"],
-      scriptSrc: ["'self'"],
-      styleSrc: ["'self'"],
-      imgSrc: ["'self'", "data:"],
-      formAction: ["'self'"],
-      frameAncestors: ["'none'"],
-      objectSrc: ["'none'"],
-      baseUri: ["'self'"],
-    },
-  },
+  contentSecurityPolicy: false,
 });
 
 function errorHandler(err, req, res, next) {
