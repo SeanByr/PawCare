@@ -104,7 +104,7 @@ router.post("/logout", (req, res) => {
 
   // destroy the session on the server, so the old cookie stops working
   req.session.destroy(() => {
-    logEvent({ type: "LOGOUT", userId, ip: req.ip, outcome: "success" });
+    logEvent({ type: "LOGOUT", userId, ip: req.ip, result: "success" });
     res.redirect("/");
   });
 });

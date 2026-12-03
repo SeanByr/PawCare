@@ -12,6 +12,7 @@ function requireAdmin(req, res, next) {
   if (!req.session.user || req.session.user.user_role !== "ADMIN") {
     return res.status(403).render("error", { message: "Access Denied" });
   }
+  next();
 }
 
 module.exports = { requireLogin, requireAdmin };

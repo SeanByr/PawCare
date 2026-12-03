@@ -154,3 +154,35 @@ div.card {
   background: #fcebeb;
   color: #a32d2d;
 }
+
+/* admin stylings */
+.stat-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.stat {
+  text-align: center;
+  min-width: 160px;
+}
+.stat-value {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* Accept and Decline side by side */
+.inline-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Log table: smaller text, and long details wrap */
+.log-table {
+  font-size: 0.85rem;
+}
+.log-table code {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
