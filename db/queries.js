@@ -44,13 +44,52 @@ function getAllAppointments() {
 
 // auth queries
 function findUserByEmail(email) {
-  return null;
+  // email is passed in as ? to prevent potential SQL injection
+  return appDB.prepare("SELECT * FROM user WHERE user_email = ?").get(email);
 }
 function createUser(name, email, passwordHash) {
-  return null;
+  try {
+    const result = appDB
+      .prepare(
+        "INSERT INTO users (user_name, user_email, user_password_hash, user_password_salt) VALUES (?,?,?,?)",
+      )
+      .run(name, email, passwordHash, "salt");
+    return result.lastInsertRowid;
+  } catch (err) {
+    // the email is a UNIQUE value, so any dups cause an error
+    if (err.code == "SQLITE_CONSTRAINT_UNIQUE") return null;
+    throw err;
+  }
 }
-function recordFailedLogin(userId) {} // secure: increments the counter and sets locked_until
-function resetFailedLogins(userId) {} // will be called after a successful login
+function recordFailedLogin(userId) {
+  // on the 5th failed attempt, the account is locked for 15 minutes
+  // user get another 5 attempts once the locked_until is runs out.
+  appDB
+    .prepare(
+      `
+    UPDATE users SET
+      locked_until = CASE
+        WHEN failed_login_attempts + 1 >= 5
+        THEN strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '+15 minutes')
+        ELSE locked_until
+      END,
+      failed_login_attempts = CASE
+        WHEN failed_login_attempts + 1 >= 5 THEN 0
+        ELSE failed_login_attempts + 1
+      END
+    WHERE user_id = ?
+  `,
+    )
+    .run(userId);
+}
+
+function resetFailedLogins(userId) {
+  appDB
+    .prepare(
+      "UPDATE users SET failed_login_attempts = 0, locked_until = NULL WHERE user_id = ?",
+    )
+    .run(userId);
+}
 
 // appointment queries
 function getAppointmentsForUser(userId) {
