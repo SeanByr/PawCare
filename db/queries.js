@@ -44,8 +44,10 @@ function getAllAppointments() {
 
 // auth queries
 function findUserByEmail(email) {
-  // email is passed in as ? to prevent potential SQL injection
-  return appDB.prepare("SELECT * FROM users WHERE user_email = ?").get(email);
+  // email is now concatenated into the sql query, no longer parameterized
+  return appDB
+    .prepare("SELECT * FROM users WHERE user_email = '" + email + "'")
+    .get();
 }
 function createUser(name, email, passwordHash) {
   try {
@@ -176,9 +178,11 @@ function updateUserProfile(userId, name, email) {
 function searchVets(term) {
   return appDB
     .prepare(
-      "SELECT vet_id, vet_name, vet_specialty FROM vets WHERE vet_name LIKE ? ORDER BY vet_name",
+      "SELECT vet_id, vet_name, vet_specialty FROM vets WHERE vet_name LIKE '%" +
+        term +
+        "%' ORDER BY vet_name",
     )
-    .all(`%${term}%`);
+    .all();
 }
 
 module.exports = {
