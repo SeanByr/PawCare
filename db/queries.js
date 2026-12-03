@@ -45,7 +45,7 @@ function getAllAppointments() {
 // auth queries
 function findUserByEmail(email) {
   // email is passed in as ? to prevent potential SQL injection
-  return appDB.prepare("SELECT * FROM user WHERE user_email = ?").get(email);
+  return appDB.prepare("SELECT * FROM users WHERE user_email = ?").get(email);
 }
 function createUser(name, email, passwordHash) {
   try {
