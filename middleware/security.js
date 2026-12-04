@@ -24,9 +24,10 @@ const securityHeaders = helmet({
 
 function errorHandler(err, req, res, next) {
   console.error(err);
-  // for secure: dont change the error message, generic message is better.
   // insecure: add teh err to the stack on the page.
-  res.status(500).render("error", { message: "Access Denied" });
+  res
+    .status(500)
+    .render("error", { message: err.stack || err.message || String(err) });
 }
 
 module.exports = { sessionMiddleware, securityHeaders, errorHandler };
