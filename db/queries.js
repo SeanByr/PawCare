@@ -110,9 +110,9 @@ function getAppointmentById(appointmentId, userId) {
       `
     SELECT a.*, v.vet_name, u.user_name FROM appointments a JOIN vets v 
     ON a.vet_id = v.vet_id JOIN users u ON a.user_id = u.user_id 
-    WHERE a.appointment_id = ? AND a.user_id = ?`,
+    WHERE a.appointment_id = ? `,
     )
-    .get(appointmentId, userId);
+    .get(appointmentId);
 }
 
 function createAppointment(userId, vetId, petName, petSpecies, time) {
