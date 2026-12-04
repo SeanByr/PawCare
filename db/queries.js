@@ -153,11 +153,7 @@ function deleteReview(reviewId) {
 // user profile queries
 function getUserProfile(userId) {
   // only the necessary fields are needed (no password field is returned)
-  return appDB
-    .prepare(
-      "SELECT user_id, user_name, user_email, user_role FROM users WHERE user_id = ?",
-    )
-    .get(userId);
+  return appDB.prepare("SELECT * FROM users WHERE user_id = ?").get(userId);
 }
 function updateUserProfile(userId, name, email) {
   try {
